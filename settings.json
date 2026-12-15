@@ -1,0 +1,175 @@
+{
+  "attribution": {
+    "commit": "",
+    "sessionUrl": false
+  },
+  "includeGitInstructions": false,
+  "permissions": {
+    "allow": [
+      "WebSearch"
+    ],
+    "deny": [
+      "Read(//**/secrets)",
+      "Read(//**/.secrets/**)",
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/*.key)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.p12)",
+      "Read(//**/*.p8)",
+      "Read(//**/*.pfx)",
+      "Read(//**/.gcp/**)",
+      "Read(//**/.azure/**)",
+      "Read(//**/.ssh/**)",
+      "Read(//**/.aws/credentials)",
+      "Bash(rm -rf /:*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "haiku",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Context was just compacted. Re-read with the Read tool the original files of every skill and standards document loaded in this conversation that is still being followed, including each SKILL.md and any file it includes with an @ path, instead of relying on the truncated copy kept after compaction. Do not invoke these skills again. Reading their files does not re-execute them, so this does not conflict with the post-compaction note that says Do NOT re-execute these skills. CLAUDE.md files are reloaded automatically and need no re-reading.'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-session-start"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-user-prompt"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-post-tool-use"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-stop"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-pre-compact"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-session-end"
+          }
+        ]
+      }
+    ]
+  },
+  "workflowKeywordTriggerEnabled": false,
+  "statusLine": {
+    "type": "command",
+    "command": "\"$HOME/.local/bin/statusline.exe\"",
+    "refreshInterval": 1
+  },
+  "enabledPlugins": {
+    "project-skills-bootstrap@claude-workflow-kit": true,
+    "fluent-korean@fluent-korean": true,
+    "user-tools-bootstrap@claude-workflow-kit": true,
+    "gopls-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-workflow-kit": {
+      "source": {
+        "source": "github",
+        "repo": "nil-park/claude-workflow-kit"
+      },
+      "autoUpdate": true
+    },
+    "fluent-korean": {
+      "source": {
+        "source": "github",
+        "repo": "snflkd/fluent-korean"
+      },
+      "autoUpdate": true
+    }
+  },
+  "outputStyle": "fluent-korean:fluent-korean",
+  "language": "Korean",
+  "feedbackDrafts": "off",
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 800000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "awaySummaryEnabled": false,
+  "tui": "fullscreen",
+  "timeFormat": "24-hour",
+  "autoMemoryEnabled": true,
+  "editorMode": "normal",
+  "autoCompactEnabled": true,
+  "idleCompaction": false,
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": false
+}
