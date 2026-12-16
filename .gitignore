@@ -6,6 +6,10 @@
 !/CLAUDE.md
 !/README.md
 
+!/docs/
+/docs/*
+!/docs/agent-docs.md
+
 !/.claude/
 /.claude/*
 !/.claude/CLAUDE.md
