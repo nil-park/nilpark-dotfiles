@@ -1,9 +1,0 @@
-/*
-!/.gitignore
-!/CLAUDE.md
-!/settings.json
-!/skills/
-/skills/*
-!/skills/copilot-message/
-/skills/copilot-message/*
-!/skills/copilot-message/SKILL.md
