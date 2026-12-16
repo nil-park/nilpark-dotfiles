@@ -2,6 +2,9 @@
 !/.gitattributes
 !/.gitignore
 !/.bashrc
+!/AGENTS.md
+!/CLAUDE.md
+!/README.md
 !/.claude/
 !/.codex/
 !/.gemini/
