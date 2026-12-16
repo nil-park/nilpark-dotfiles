@@ -10,6 +10,10 @@
 /docs/*
 !/docs/agent-docs.md
 
+!/.vscode/
+/.vscode/*
+!/.vscode/settings.json
+
 !/.claude/
 /.claude/*
 !/.claude/CLAUDE.md
