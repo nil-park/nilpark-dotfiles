@@ -1,0 +1,34 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+model_verbosity = "low"
+model_context_window = 872000
+approvals_reviewer = "auto_review"
+
+[features]
+apps = false
+
+[tui]
+status_line = [
+    "model-with-reasoning",
+    "context-used",
+    "estimated-thread-cost",
+    "current-dir",
+    "permissions",
+    "five-hour-limit",
+    "weekly-limit",
+    "thread-id",
+]
+status_line_use_colors = true
+
+[windows]
+sandbox = "unelevated"
+
+[marketplaces.claude-workflow-kit]
+source_type = "git"
+source = "https://github.com/nil-park/claude-workflow-kit.git"
+
+[plugins."project-skills-bootstrap@claude-workflow-kit"]
+enabled = true
+
+[notice]
+hide_rate_limit_model_nudge = true
