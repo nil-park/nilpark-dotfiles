@@ -1,0 +1,31 @@
+{
+  "model": "Gemini 4 Neon (Medium)",
+  "verbosity": "high",
+  "allowNonWorkspaceAccess": true,
+  "copyOnSelect": false,
+  "editor": "vim",
+  "permissions": {
+    "deny": [
+      "read_file($HOME/.config/mem4j/.secrets)",
+      "read_file($HOME/.ssh)",
+      "read_file($HOME/.aws/credentials)",
+      "read_file($HOME/.gcp)",
+      "read_file($HOME/.azure)",
+      "read_file(@AGY_CWD@/.secrets)",
+      "read_file(@AGY_CWD@/secrets)",
+      "read_file(@AGY_CWD@/.env)",
+      "read_file(@AGY_REPO@/.secrets)",
+      "read_file(@AGY_REPO@/secrets)",
+      "read_file(@AGY_REPO@/.env)",
+      "command(rm -rf /)",
+      "command(regex:rm -rf /.*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "$HOME/.local/bin/statusline.exe",
+    "enabled": true,
+    "stack_with_default": true
+  },
+  "toolPermission": "always-proceed"
+}

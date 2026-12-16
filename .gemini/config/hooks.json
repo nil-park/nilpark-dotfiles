@@ -1,0 +1,30 @@
+{
+  "agy-compaction-hook": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\agy-compaction-hook.exe"
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\agy-compaction-hook.exe"
+      }
+    ]
+  },
+  "mem4j": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\mem4j.exe hook agy-session-start"
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\mem4j.exe hook agy-pre-invocation"
+      }
+    ]
+  }
+}
