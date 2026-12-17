@@ -60,25 +60,6 @@ alias tree='eza --tree --git-ignore -a --ignore-glob=".git" .'
 alias code='"$HOME/AppData/Local/Programs/Antigravity IDE/bin/antigravity-ide"'
 alias codex='codex --profile tracked'
 
-if [[ -f "$HOME/.gemini/antigravity-cli/tracked.settings.json" ]]; then
-    agy_with_tracked_settings() {
-        local settings_file="$HOME/.gemini/antigravity-cli/tracked.settings.json"
-        local settings home_path work_path repo_path
-
-        settings=$(<"$settings_file") || return
-        repo_path=$(git rev-parse --show-toplevel 2>/dev/null) || repo_path=$PWD
-        home_path=$(cygpath -am "$HOME") || return
-        work_path=$(cygpath -am "$PWD") || return
-        repo_path=$(cygpath -am "$repo_path") || return
-
-        settings=${settings//\$HOME/"$home_path"}
-        settings=${settings//@AGY_CWD@/"$work_path"}
-        settings=${settings//@AGY_REPO@/"$repo_path"}
-        command agy --settings "$settings" "$@"
-    }
-    alias agy='agy_with_tracked_settings'
-fi
-
 alias gl="git pull"
 alias gp="git push"
 alias gsw="git switch"

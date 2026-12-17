@@ -44,3 +44,4 @@
 !/.gemini/config/
 /.gemini/config/*
 !/.gemini/config/hooks.json
+!/.gemini/config/nilpark-deny-rules.json

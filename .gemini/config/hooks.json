@@ -1,15 +1,42 @@
 {
-  "agy-compaction-hook": {
+  "agy-hook": {
     "PreInvocation": [
       {
         "type": "command",
-        "command": "%USERPROFILE%\\.local\\bin\\agy-compaction-hook.exe"
+        "command": "%USERPROFILE%\\.local\\bin\\agy-hook.exe compaction"
       }
     ],
     "PostInvocation": [
       {
         "type": "command",
-        "command": "%USERPROFILE%\\.local\\bin\\agy-compaction-hook.exe"
+        "command": "%USERPROFILE%\\.local\\bin\\agy-hook.exe compaction"
+      }
+    ]
+  },
+  "agy-cli-deny": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "%USERPROFILE%\\.local\\bin\\agy-hook.exe pre-tool-use --cli-only --config %USERPROFILE%\\.gemini\\config\\nilpark-deny-rules.json"
+          }
+        ]
+      }
+    ]
+  },
+  "agy-cli-settings": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\agy-hook.exe settings-sync pull --cli-only"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\agy-hook.exe settings-sync push --cli-only"
       }
     ]
   },
