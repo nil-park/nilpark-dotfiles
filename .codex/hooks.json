@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mem4j hook codex-session-start",
+            "timeout": 15,
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
