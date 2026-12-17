@@ -166,7 +166,7 @@
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
   "timeFormat": "24-hour",
-  "autoMemoryEnabled": true,
+  "autoMemoryEnabled": false,
   "editorMode": "normal",
   "autoCompactEnabled": true,
   "idleCompaction": false,
