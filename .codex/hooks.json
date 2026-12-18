@@ -10,6 +10,24 @@
             "additionalContextLimit": 5000
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codex-hook settings-sync pull"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codex-hook settings-sync push"
+          }
+        ]
       }
     ]
   }

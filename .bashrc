@@ -58,7 +58,6 @@ alias vif='vim $(fzf --preview "bat --color=always {}" --preview-window=up:50%)'
 alias cdf='cd $(find . -type d | fzf)'
 alias tree='eza --tree --git-ignore -a --ignore-glob=".git" .'
 alias code='"$HOME/AppData/Local/Programs/Antigravity IDE/bin/antigravity-ide"'
-alias codex='codex --profile tracked'
 
 alias gl="git pull"
 alias gp="git push"
