@@ -1,4 +1,5 @@
 {
   "mermaidChart.preCommitSync.enabled": false,
-  "mermaidChart.createDiagramFromStage.enabled": false
+  "mermaidChart.createDiagramFromStage.enabled": false,
+  "gitFileExplorer.enabled": true
 }
