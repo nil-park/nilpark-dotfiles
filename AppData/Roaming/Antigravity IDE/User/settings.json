@@ -51,5 +51,6 @@
   },
   "terminal.integrated.defaultProfile.windows": "Git Bash",
   "workbench.startupEditor": "none",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
   "python.languageServer": "Default",
 }
