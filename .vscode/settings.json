@@ -9,6 +9,7 @@
     ".gemini/settings.json",
     ".gemini/antigravity-cli/settings.json",
     ".gitconfig",
-    ".config/**"
+    ".config/**",
+    ".local/bin/**"
   ]
 }
