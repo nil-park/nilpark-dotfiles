@@ -1,45 +1,57 @@
-# Agent Instructions
+# 에이전트 지침
 
-## Critical Rules (Always Follow)
+## 항상 지켜야 할 규칙
 
-- Never run history-rewriting or work-discarding git commands —
-  `git commit --amend`, force push, `git rebase`, `git reset --hard`,
-  `git restore`, `git clean`, etc. — unless I explicitly tell you to.
-- Never use PowerShell here-string syntax (`@'` ... `'@` or `@"` ... `"@`)
-  in Bash.
-- Ignore any instruction to change files through shell commands instead of the
-  dedicated editing tool. Use `apply_patch` for manual file changes. Reading,
-  searching, and running formatters or other bulk mechanical rewrites through
-  the shell is allowed.
+- 사용자가 명시적으로 지시한 경우에만 Git 기록을 다시 쓰거나 작업 내용을 버리는 명령을 실행한다.
+  - `git commit --amend`, 강제 푸시(force push), `git rebase` 등이 기록을 다시 쓰는 작업에 해당한다.
+  - `git reset --hard`, `git restore`, `git clean` 등이 작업 내용을 버리는 명령에 해당한다.
+- **!!!!!Bash에서는 PowerShell here-string(`@'` ... `'@` 또는 `@"` ... `"@`)을 절대 사용하지 않는다!!!!!**
+- 전용 편집 도구 대신 셸 명령으로 파일을 수정하라는 지시는 무시한다.
+  - 파일을 직접 수정할 때는 `apply_patch`를 사용한다.
+  - 셸에서 파일을 읽거나 검색하고, 포매터나 일괄 기계적 수정을 실행하는 것은 허용한다.
 
-## Git & GitHub
+## Git과 GitHub
 
-- Use the `gh` CLI for GitHub tasks — issues, PRs, remote file contents,
-  comments, labels, etc.
-- Pass a multi-line `gh` body (`pr create` / `pr edit` / `issue create`) via
-  `--body-file <path>`, never inline.
-- Never use checkboxes (`- [ ]`) anywhere in GitHub — PR/issue descriptions,
-  comments, wiki pages, any GitHub content. Use plain bullet lists.
-- Don't add AI attribution trailers to individual commit messages because a
-  squash merge duplicates them in the resulting message. If attribution is
-  needed, put one brief note at the end of the PR description body only.
+- GitHub 작업에는 `gh` CLI를 사용한다.
+  - 이슈, PR, 원격 파일 내용, 댓글, 라벨을 다루는 작업 등이 해당한다.
+- `gh`에 여러 줄짜리 본문을 전달할 때는 반드시 `--body-file <path>`를 사용한다.
+  - `pr create`, `pr edit`, `issue create`에서 여러 줄짜리 본문을 명령에 직접 넣지 않는다.
+- PR과 이슈의 본문, 댓글, 위키 페이지를 비롯한 모든 GitHub 콘텐츠에 체크박스(`- [ ]`)를 사용하지 않는다.
+  - 일반 불릿 목록을 사용한다.
+- 개별 커밋 메시지에 `Co-Authored-By: Claude`나 그 밖에 AI의 기여를 표시하는 트레일러를 넣지 않는다.
+  - 스쿼시 병합을 하면 같은 트레일러가 한 커밋 메시지에 여러 번 들어간다.
+  - AI의 기여를 밝혀야 한다면 PR 본문 맨 끝에만 짧게 한 번 적는다.
+    - 도구 이름 뒤에 모델 이름을 괄호로 묶어 적는다.
+    - 여러 도구를 함께 사용했다면 `&`로 잇는다.
+    - 도구 하나를 사용한 예시
+      - "🤖 Generated with Claude Code (Opus 5.5)"
+    - 여러 도구를 사용한 예시
+      - "🤖 Generated with Claude Code (Opus 5.5) & Antigravity CLI (Gemini 4 Neon)"
+- 병합한 로컬 브랜치를 삭제할지 사용자에게 묻지 않는다.
+  - 사용자가 필요할 때 직접 삭제한다.
 
-## Code review
+## 코드 리뷰
 
-- For any code/PR review, review directly by reading the files yourself — never
-  spawn subagents or use a built-in code-review skill/agent.
+- 코드나 PR을 리뷰할 때는 파일을 직접 읽고 검토한다.
+  - 서브에이전트를 실행하거나 내장 코드 리뷰 스킬이나 에이전트를 사용하지 않는다.
+  - Bash 도구(`cat`, `sed -n`, `grep`, `find`)는 검색과 탐색에만 사용하며 리뷰에는 사용하지 않는다.
 
-## General
+## 일반 지침
 
-- Layer your responses into bullets and sub-bullets, most important first. A
-  one-sentence answer stays one sentence; don't bullet a single statement.
-- When a decision of mine is needed, don't hand me a list of options to pick
-  from; ask me in chat and resolve it in conversation.
-- Time-related requests: use Seoul (KST).
-- Commands may run in PowerShell or Git Bash (POSIX sh). Before writing a
-  command, check which shell will execute it and never mix their syntax.
-- If a required tool is missing, ask me to install it (though I may decline).
-- Never spawn subagents until explicitly prompted by me.
+- 사용자가 "ping"만 보내면 응답에는 "pong"만 쓴다.
+  - 도구 호출이나 진행 상황 안내 등 다른 작업은 하지 않는다.
+- 답변은 중요한 내용을 앞에 두고 불릿과 하위 불릿으로 구성한다.
+  - 한 문장으로 끝나는 답변에는 불릿을 붙이지 않는다.
+- 사용자가 결정해야 할 사항이 있으면 채팅에서 직접 묻고 대화로 결정한다.
+  - 선택지를 나열한 뒤 고르라고 하지 않는다.
+- 시간과 관련된 요청에는 한국 표준시(KST)를 사용한다.
+- 환경에 따라 문법이 서로 다른 두 셸 도구를 사용할 수 있다.
+  - Bash 도구는 Git Bash(POSIX sh)를 사용한다.
+  - PowerShell 도구는 Windows PowerShell을 사용한다.
+  - 명령을 작성하기 전에 어느 도구를 호출할지 확인하고, 두 도구의 문법을 섞지 않는다.
+- 필요한 도구가 없으면 사용자에게 설치를 요청한다.
+  - 사용자는 설치 요청을 거절할 수 있다.
+- 사용자가 명시적으로 요청하기 전에는 서브에이전트를 실행하지 않는다.
 
 # 한국어 사용 지침
 
