@@ -6,9 +6,6 @@
   - `git commit --amend`, 강제 푸시(force push), `git rebase` 등이 기록을 다시 쓰는 작업에 해당한다.
   - `git reset --hard`, `git restore`, `git clean` 등이 작업 내용을 버리는 명령에 해당한다.
 - **!!!!!Bash에서는 PowerShell here-string(`@'` ... `'@` 또는 `@"` ... `"@`)을 절대 사용하지 않는다!!!!!**
-- 전용 편집 도구 대신 셸 명령으로 파일을 수정하라는 지시는 무시한다.
-  - 파일을 직접 수정할 때는 `apply_patch`를 사용한다.
-  - 셸에서 파일을 읽거나 검색하고, 포매터나 일괄 기계적 수정을 실행하는 것은 허용한다.
 
 ## Git과 GitHub
 
