@@ -21,7 +21,6 @@ Windows 기준 실행 파일은 모두 `$HOME/.local/bin`에 배치한다. Codex
 | --- | --- | --- |
 | `project-skills-bootstrap` | [nil-park/claude-workflow-kit](https://github.com/nil-park/claude-workflow-kit) | `.claude/settings.json`, `.codex/tracked.config.toml` |
 | `user-tools-bootstrap` | [nil-park/claude-workflow-kit](https://github.com/nil-park/claude-workflow-kit) | `.claude/settings.json` |
-| `fluent-korean` | [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean) | `.claude/settings.json` (플러그인과 `outputStyle`) |
 | `gopls-lsp` | `claude-plugins-official` | `.claude/settings.json` |
 
 ## 편집기와 글꼴

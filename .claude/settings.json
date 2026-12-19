@@ -107,7 +107,6 @@
   },
   "enabledPlugins": {
     "project-skills-bootstrap@claude-workflow-kit": true,
-    "fluent-korean@fluent-korean": true,
     "user-tools-bootstrap@claude-workflow-kit": true,
     "gopls-lsp@claude-plugins-official": true
   },
@@ -118,16 +117,9 @@
         "repo": "nil-park/claude-workflow-kit"
       },
       "autoUpdate": true
-    },
-    "fluent-korean": {
-      "source": {
-        "source": "github",
-        "repo": "snflkd/fluent-korean"
-      },
-      "autoUpdate": true
     }
   },
-  "outputStyle": "fluent-korean:fluent-korean",
+  "outputStyle": "fluent-korean",
   "language": "Korean",
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,

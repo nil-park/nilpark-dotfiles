@@ -19,6 +19,9 @@
 /.claude/*
 !/.claude/CLAUDE.md
 !/.claude/settings.json
+!/.claude/output-styles/
+/.claude/output-styles/*
+!/.claude/output-styles/fluent-korean.md
 !/.claude/skills/
 /.claude/skills/*
 !/.claude/skills/copilot-message/
