@@ -3,7 +3,6 @@
   "allowNonWorkspaceAccess": true,
   "copyOnSelect": false,
   "editor": "vim",
-  "model": "Gemini Helium (Medium)",
   "statusLine": {
     "type": "command",
     "command": "~/.local/bin/statusline.exe",
