@@ -31,6 +31,14 @@
 !/.codex/hooks.json
 !/.codex/tracked.config.toml
 
+!/.copilot/
+/.copilot/*
+!/.copilot/settings.json
+!/.copilot/instructions/
+/.copilot/instructions/*
+!/.copilot/instructions/agent-instructions.instructions.md
+!/.copilot/instructions/fluent-korean.instructions.md
+
 !/.gemini/
 /.gemini/*
 !/.gemini/GEMINI.md

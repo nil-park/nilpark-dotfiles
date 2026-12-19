@@ -1,0 +1,34 @@
+{
+  "includeCoAuthoredBy": false,
+  "model": "auto",
+  "effortLevel": "max",
+  "defaultPermissionMode": "allow-all",
+  "defaultMode": "autopilot",
+  "askUser": false,
+  "remoteExport": false,
+  "disabledSkills": [
+    "multi-session",
+    "multi-session-copilot",
+    "multi-session-codex",
+    "multi-session-gemini",
+    "multi-session-agy",
+    "duo-session",
+    "duo-session-agy"
+  ],
+  "subagents": {
+    "disabledSubagents": [
+      "explore",
+      "task",
+      "code-review",
+      "research",
+      "rubber-duck",
+      "security-review"
+    ]
+  },
+  "footer": {
+    "showContextWindow": true,
+    "showQuota": true,
+    "showModelEffort": true
+  },
+  "enabledPlugins": {}
+}

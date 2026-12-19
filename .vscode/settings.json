@@ -6,7 +6,6 @@
     ".refs/**",
     ".spec-docs/**",
     ".codex/config.toml",
-    ".copilot/settings.json",
     ".gemini/settings.json",
     ".gemini/antigravity-cli/settings.json",
     ".gitconfig",
