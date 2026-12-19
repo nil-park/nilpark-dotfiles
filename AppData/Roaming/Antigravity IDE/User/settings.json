@@ -24,9 +24,6 @@
   "editor.fontFamily": "Roboto Mono",
   "python.terminal.activateEnvironment": false,
   "workbench.editorAssociations": {
-    "*.copilotmd": "vscode.markdown.preview.editor",
-    "*.md": "vscode.markdown.preview.editor",
-    "git:/**/*.md": "default",
     "*.svg": "default",
   },
   "terminal.integrated.profiles.linux": {
