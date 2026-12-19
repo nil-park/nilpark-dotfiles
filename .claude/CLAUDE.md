@@ -5,7 +5,7 @@
 - 사용자가 명시적으로 지시한 경우에만 Git 기록을 다시 쓰거나 작업 내용을 버리는 명령을 실행한다.
   - `git commit --amend`, 강제 푸시(force push), `git rebase` 등이 기록을 다시 쓰는 작업에 해당한다.
   - `git reset --hard`, `git restore`, `git clean` 등이 작업 내용을 버리는 명령에 해당한다.
-- **!!!!!Bash에서는 PowerShell here-string(`@'` ... `'@`)을 절대 사용하지 않는다!!!!!**
+- **!!!!!Bash에서는 PowerShell here-string(`@'` ... `'@` 또는 `@"` ... `"@`)을 절대 사용하지 않는다!!!!!**
 
 ## Git과 GitHub
 
