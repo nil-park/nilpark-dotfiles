@@ -45,3 +45,14 @@
 /.gemini/config/*
 !/.gemini/config/hooks.json
 !/.gemini/config/nilpark-deny-rules.json
+
+!/AppData/
+/AppData/*
+!/AppData/Roaming/
+/AppData/Roaming/*
+!/AppData/Roaming/Antigravity IDE/
+/AppData/Roaming/Antigravity IDE/*
+!/AppData/Roaming/Antigravity IDE/User/
+/AppData/Roaming/Antigravity IDE/User/*
+!/AppData/Roaming/Antigravity IDE/User/settings.json
+!/AppData/Roaming/Antigravity IDE/User/keybindings.json

@@ -10,8 +10,6 @@
     ".gemini/settings.json",
     ".gemini/antigravity-cli/settings.json",
     ".gitconfig",
-    ".config/**",
-    "AppData/Roaming/Antigravity IDE/User/settings.json",
-    "AppData/Roaming/Antigravity IDE/User/keybindings.json"
+    ".config/**"
   ]
 }
