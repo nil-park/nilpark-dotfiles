@@ -1,14 +1,15 @@
 {
-  "model": "Gemini 4 Neon (Medium)",
-  "verbosity": "high",
+  "agentMode": "accept-edits",
   "allowNonWorkspaceAccess": true,
   "copyOnSelect": false,
   "editor": "vim",
+  "model": "Gemini Helium (Medium)",
   "statusLine": {
     "type": "command",
-    "command": "$HOME/.local/bin/statusline.exe",
+    "command": "~/.local/bin/statusline.exe",
     "enabled": true,
     "stack_with_default": true
   },
-  "toolPermission": "always-proceed"
+  "toolPermission": "always-proceed",
+  "verbosity": "high"
 }
