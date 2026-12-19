@@ -9,6 +9,7 @@
 !/docs/
 /docs/*
 !/docs/agent-docs.md
+!/docs/dependencies.md
 
 !/.vscode/
 /.vscode/*
