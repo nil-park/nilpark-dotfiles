@@ -71,3 +71,32 @@ alias c="claude --model opus"
 # c5() { ( export FORCE_PROMPT_CACHING_5M=1; claude "$@" ); }
 # c60() { ( export ENABLE_PROMPT_CACHING_1H=1; claude "$@" ); }
 # help() { ( export DISABLE_PROMPT_CACHING=1; claude -p "$@" ); }
+
+agent-update() {
+    local -a failed=()
+
+    if command -v claude >/dev/null 2>&1; then
+        echo "==> claude update"
+        claude update || failed+=(claude)
+    fi
+
+    if command -v agy >/dev/null 2>&1; then
+        echo "==> agy update"
+        agy update || failed+=(agy)
+    fi
+
+    if command -v copilot >/dev/null 2>&1; then
+        echo "==> copilot update"
+        copilot update || failed+=(copilot)
+    fi
+
+    if command -v codex >/dev/null 2>&1; then
+        echo "==> codex update"
+        PATH="/c/WINDOWS/system32:$PATH" codex update || failed+=(codex)
+    fi
+
+    if (( ${#failed[@]} > 0 )); then
+        echo "Failed: ${failed[*]}" >&2
+        return 1
+    fi
+}
