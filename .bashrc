@@ -45,6 +45,7 @@ _configure_path
 unset -f _configure_path
 
 export FZF_DEFAULT_COMMAND='fd --hidden --exclude .git'
+export AGY_CLI_AUTO_COMPACT_OVERRIDE=1M
 
 if command -v fzf >/dev/null 2>&1; then
     eval "$(fzf --bash)"
