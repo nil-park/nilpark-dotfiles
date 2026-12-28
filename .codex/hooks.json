@@ -20,6 +20,18 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mem4j hook codex-user-prompt",
+            "timeout": 30,
+            "additionalContextLimit": 10000
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
