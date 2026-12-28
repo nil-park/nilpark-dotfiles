@@ -167,5 +167,6 @@
   "autoCompactEnabled": true,
   "idleCompaction": false,
   "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": false
+  "agentPushNotifEnabled": false,
+  "enableWorkflows": true
 }
