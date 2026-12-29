@@ -52,6 +52,12 @@
         "type": "command",
         "command": "%USERPROFILE%\\.local\\bin\\mem4j.exe hook agy-pre-invocation"
       }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "%USERPROFILE%\\.local\\bin\\mem4j.exe hook agy-stop"
+      }
     ]
   }
 }

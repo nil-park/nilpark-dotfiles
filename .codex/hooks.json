@@ -40,6 +40,15 @@
             "command": "codex-hook settings-sync push"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mem4j hook codex-stop",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
