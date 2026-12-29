@@ -4,6 +4,7 @@
     "sessionUrl": false
   },
   "includeGitInstructions": false,
+  "cleanupPeriodDays": 365,
   "permissions": {
     "allow": [
       "WebSearch"
