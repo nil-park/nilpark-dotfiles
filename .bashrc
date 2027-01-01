@@ -64,14 +64,7 @@ alias gl="git pull"
 alias gp="git push"
 alias gsw="git switch"
 alias gswc="git switch --create"
-
-# export CLAUDE_CODE_DISABLE_MOUSE_CLICKS=1
-
-alias c="claude --model opus"
-# 구독제에서는 프롬프트 캐싱 세분화가 불필요하고 오히려 낭비
-# c5() { ( export FORCE_PROMPT_CACHING_5M=1; claude "$@" ); }
-# c60() { ( export ENABLE_PROMPT_CACHING_1H=1; claude "$@" ); }
-# help() { ( export DISABLE_PROMPT_CACHING=1; claude -p "$@" ); }
+alias issues="gh issue list"
 
 agent-update() {
     local -a failed=()
