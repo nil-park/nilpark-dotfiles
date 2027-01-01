@@ -59,32 +59,12 @@
         ]
       }
     ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-post-tool-use"
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-stop"
-          }
-        ]
-      }
-    ],
-    "PreCompact": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/mem4j.exe\" hook claude-pre-compact"
           }
         ]
       }
