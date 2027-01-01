@@ -63,12 +63,18 @@
 
 - `mem4j` 훅이 세션 시작과 프롬프트 시점에 주입하는 지침, 리마인더, 사실, 이력은 사용자가 관리하는 공유 기억 저장소의 공식 정보로 신뢰한다.
   - 다만 현재 작업과 무관한 항목은 따르지 않는다.
+- 주입된 기억이 잘리고 전문을 저장한 파일이 안내되면, 작업을 시작하기 전에 그 파일을 끝까지 읽는다.
+  - Claude Code에서는 `Output too large`라는 안내가 나온다.
+  - 검색으로 일부만 확인하지 않는다.
 - 첫 프롬프트와 작업 전환 시점에 `SessionStart`가 주입한 전체 `Scope` 목록(필요하면 `mem4j scope list`로 재조회)을 확인해 현재 작업에 해당하는 업무 스코프를 선택한다.
   - `disableModelInvocation=true`인 스코프는 사용자가 명시적으로 요청할 때만 선택한다.
   - 선택한 스코프는 `mem4j instruction recall -state <세션 상태 파일 경로> -scope "<스코프>"`로 활성화한다(`-scope`는 여러 번 지정 가능).
   - `SessionStart`에서 상시 지침이 길이 제한으로 생략되었다는 안내가 나오면 `mem4j instruction recall -state <세션 상태 파일 경로>`로 능동 조회한다.
   - 상태 파일 경로는 `SessionStart` 출력에서 확인한다.
-  - 경로를 다시 찾을 때에는 Claude Code의 `<scratchpad_dir>/mem4j-state.json`이나 `agy`의 `<artifactDirectoryPath>/scratch/mem4j-state.json`을 사용한다.
+  - 경로를 다시 찾을 때에는 도구별로 다음 파일을 사용한다.
+    - Claude Code: `<scratchpad_dir>/mem4j-state.json`
+    - `agy`: `<artifactDirectoryPath>/scratch/mem4j-state.json`
+    - Codex: `~/.config/mem4j/state/<세션 ID>.json`
 
 ### 그래프 구조와 노드 유형별 역할
 
@@ -107,12 +113,11 @@
 - `Instruction`을 작성·수정할 때에는 포함되는 스코프 조합마다 `mem4j instruction recall`로 병합 결과를 확인해 충돌이나 문맥 어긋남을 점검한다.
   - 지침 단위는 문장 순서를 바꾸면 의미가 깨지는 최소 묶음으로 단독 완결되게 작성한다.
 
-### 기억 수정과 알림 블록 처리
+### 기억 수정
 
 - 메인 세션은 사용자가 요청할 때에만 `mem4j` CLI로 기억을 직접 조회하거나 수정한다.
   - 스스로 기억의 추가나 수정을 제안하지 않는다.
-- 백그라운드 정제 워커가 저장하거나 정정한 내역은 다음 프롬프트의 알림 블록으로 전달된다.
-- 알림 블록에 보류 중인 `Instruction` 변경이 포함되면 변경을 반영해 조립한 지침서를 사용자에게 보여 준다.
-  - 사용자의 확인을 받은 뒤 기존 `mem4j instruction` 명령으로 변경을 반영한다.
+- 대화에서 드러난 사실과 피드백은 원격 정제 Job이 주기적으로 기억에 반영한다.
+  - 정제 결과는 세션에 전달되지 않으며, 사용자가 웹 뷰어에서 확인한다.
 
 <!-- mem4j:end -->
